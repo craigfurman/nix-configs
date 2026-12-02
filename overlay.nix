@@ -5,8 +5,8 @@ final: prev: {
     patches =
       let
         patch = final.fetchpatch2 {
-          url = "https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5470.patch";
-          hash = "sha256-owZpXpWlK5pQ1vAfcFgq7I0xyxw3249ZjRdeH9MM5mE=";
+          url = "https://raw.githubusercontent.com/thunze/nixpkgs/655e0f0c230ff52f94ec345e6ff64f019d755d63/pkgs/by-name/mu/mutter/mutter-fix-cogl-segfault.patch";
+          hash = "sha256-C+BRgpTf3IMZPBZVrSjFlQRwb70UtcwWqsfyEB15EAs=";
         };
       in
       (prevAttrs.patches or [ ]) ++ [ patch ];
