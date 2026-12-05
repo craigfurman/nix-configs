@@ -9,13 +9,12 @@ let
     runtimeInputs = [ pkgs.nixos-rebuild ];
     text = ''
       host="$1"
-      build_host="$2"
 
       export NIX_SSHOPTS="-o ForwardAgent=yes"
       nixos-rebuild switch \
         --flake "/etc/nix-darwin#$host" \
-        --target-host "$host" --build-host "$build_host" \
-        --fast --use-remote-sudo
+        --target-host "$host" --build-host "$host" \
+        --no-reexec --elevate=sudo --use-substitutes
     '';
   };
 in
