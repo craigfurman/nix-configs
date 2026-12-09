@@ -54,8 +54,6 @@
         macSystem
         linuxSystem
       ];
-
-      secrets = import ./secrets/user.nix;
     in
     {
       darwinModules = {
@@ -94,7 +92,7 @@
                 # I don't know why, but darwin's specialArgs doesn't propagate
                 # through to home-manager, although the docs imply it should.
                 extraSpecialArgs = {
-                  inherit nixpkgs secrets;
+                  inherit nixpkgs;
                   flake = self;
                 };
               };
@@ -135,14 +133,14 @@
 
                     extraSpecialArgs = {
                       flake = self;
-                      inherit gnomeExtensions nixpkgs secrets;
+                      inherit gnomeExtensions nixpkgs;
                     };
                   };
                 }
               ];
 
               specialArgs = {
-                inherit gnomeExtensions overlay secrets;
+                inherit gnomeExtensions overlay;
               };
             };
 
@@ -152,10 +150,7 @@
               ./modules/nixos/base
             ];
 
-            specialArgs = {
-              inherit overlay;
-              secrets = secrets // (import ./secrets/thwomp.nix);
-            };
+            specialArgs = { inherit overlay; };
           };
         }
       );
