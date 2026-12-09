@@ -37,6 +37,15 @@ function lsp_imports_and_format(timeout_ms)
   vim.lsp.buf.format({timeout_ms=timeout_ms})
 end
 
+function on_diagnostic_jump(diagnostic, bufnr)
+  vim.diagnostic.show(
+    diagnostic.namespace,
+    bufnr,
+    { diagnostic },
+    { virtual_lines = { current_line = true }, virtual_text = false }
+  )
+end
+
 -- keymaps: https://github.com/neovim/nvim-lspconfig#keybindings-and-completion
 -- some use lspsaga instead
 nmap('gD', '<cmd>lua vim.lsp.buf.declaration()<CR>')
@@ -46,7 +55,7 @@ nmap('gi', '<cmd>lua vim.lsp.buf.implementation()<CR>')
 imap('<C-k>', '<cmd>lua vim.lsp.buf.signature_help()<CR>')
 nmap('<Leader>rn', '<cmd>lua vim.lsp.buf.rename()<CR>')
 nmap('gr', '<cmd>lua vim.lsp.buf.references()<CR>')
-nmap('[d', '<cmd>lua vim.diagnostic.jump({count=-1})<CR>')
-nmap(']d', '<cmd>lua vim.diagnostic.jump({count=1})<CR>')
+nmap('[d', '<cmd>lua vim.diagnostic.jump({count=-1, on_jump=on_diagnostic_jump})<CR>')
+nmap(']d', '<cmd>lua vim.diagnostic.jump({count=1, on_jump=on_diagnostic_jump})<CR>')
 nmap('<Leader>e', '<cmd>lua vim.diagnostic.setloclist()<CR>')
 nmap('<Leader>F', '<cmd>lua vim.lsp.buf.format({timeout_ms=2500})<CR>')
