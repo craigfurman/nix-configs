@@ -1,6 +1,5 @@
 {
   pkgs,
-  secrets,
   ...
 }:
 
@@ -22,6 +21,18 @@
     Storage = "volatile";
   };
 
+  age = {
+    secrets = {
+      "thwomp_luks_password" = {
+        file = ../../secrets/thwomp_luks_password.age;
+        path = "/etc/luks_password";
+        symlink = false;
+      };
+    };
+
+    identityPaths = [ "/etc/age/agenix.txt" ];
+  };
+
   environment.etc =
     let
       privateFile = text: {
@@ -34,7 +45,6 @@
         data0 UUID=673a8895-136a-465b-95fc-b02fb8e77f94 /etc/luks_password luks,timeout=10
         data1 UUID=27b76ab0-47d3-4375-b0f0-8e7ce532b17c /etc/luks_password luks,timeout=10
       '';
-      luks_password = privateFile secrets.luksPassword;
     };
 
   environment.systemPackages = with pkgs; [

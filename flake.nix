@@ -156,6 +156,7 @@
             modules = [
               ./machines/thwomp
               ./modules/nixos/base
+              agenix.nixosModules.default
             ];
 
             specialArgs = { inherit overlay; };
