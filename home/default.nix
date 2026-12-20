@@ -1,6 +1,7 @@
 extra:
 {
   agenix,
+  config,
   flake,
   lib,
   nixpkgs,
@@ -50,7 +51,6 @@ lib.recursiveUpdate {
         gnutar
 
         age
-        agenix
         curl
         fd
         htop
@@ -59,6 +59,7 @@ lib.recursiveUpdate {
         wget
       ]
       ++ lib.optional pkgs.stdenv.hostPlatform.isDarwin [ lima ]
+      ++ lib.optional config.age.enable [ pkgs.agenix ]
     );
 
   nix = {

@@ -134,13 +134,14 @@
                     useGlobalPkgs = true;
                     useUserPackages = true;
                     users.craig = import ./home {
-                      backup.enable = true;
+                      age.enable = false;
+                      backup.enable = false;
                       dconf.enable = true;
                     };
 
                     extraSpecialArgs = {
+                      inherit agenix gnomeExtensions nixpkgs;
                       flake = self;
-                      inherit gnomeExtensions nixpkgs;
                     };
                   };
                 }
