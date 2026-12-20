@@ -1,4 +1,6 @@
-{ secrets, ... }:
+let
+  notSecret = import ../secrets/not-particularly-secret.nix;
+in
 {
   programs.git = {
     enable = true;
@@ -59,7 +61,7 @@
       tag.sort = "version:refname";
       user = {
         name = "Craig Furman";
-        email = secrets.git.email;
+        email = notSecret.git.email;
       };
     };
   };

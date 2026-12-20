@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  secrets,
   ...
 }:
 let
@@ -10,10 +9,8 @@ let
     name = "restic";
     runtimeInputs = [ pkgs.restic ];
     text = ''
-      export RESTIC_REPOSITORY=${secrets.backup.RESTIC_REPOSITORY}
-      export RESTIC_PASSWORD=${secrets.backup.RESTIC_PASSWORD}
-      export B2_ACCOUNT_ID=${secrets.backup.B2_ACCOUNT_ID}
-      export B2_ACCOUNT_KEY=${secrets.backup.B2_ACCOUNT_KEY}
+      # shellcheck source=/dev/null
+      source "${config.age.secrets."backup.env".path}"
       exec restic "$@"
     '';
   };
@@ -33,7 +30,14 @@ in
         ProgramArguments = [
           "${pkgs.bash}/bin/bash"
           "-c"
-          "${restic}/bin/restic --cleanup-cache backup --exclude-file ${./excludes.txt} --one-file-system --exclude-caches --exclude-if-present .backupignore ~"
+          ''
+            ${restic}/bin/restic --cleanup-cache backup \
+              --exclude-file ${./excludes.txt} \
+              --one-file-system \
+              --exclude-caches \
+              --exclude-if-present .backupignore \
+              ~
+          ''
         ];
 
         StartCalendarInterval = [

@@ -1,4 +1,5 @@
 {
+  agenix,
   flake,
   overlay,
   system,
@@ -15,7 +16,10 @@
   nixpkgs = {
     config.allowUnfree = true;
     hostPlatform = system;
-    overlays = [ overlay ];
+    overlays = [
+      overlay
+      agenix.overlays.default
+    ];
   };
 
   system.primaryUser = "craig";

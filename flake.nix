@@ -15,6 +15,12 @@
       url = "github:LnL7/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    self.submodules = true;
   };
 
   outputs =
@@ -22,6 +28,7 @@
       nixpkgs,
       home-manager,
       nix-darwin,
+      agenix,
       self,
     }:
     let
@@ -92,7 +99,7 @@
                 # I don't know why, but darwin's specialArgs doesn't propagate
                 # through to home-manager, although the docs imply it should.
                 extraSpecialArgs = {
-                  inherit nixpkgs;
+                  inherit agenix nixpkgs;
                   flake = self;
                 };
               };
@@ -100,7 +107,7 @@
           ];
 
           specialArgs = {
-            inherit overlay system;
+            inherit agenix overlay system;
             flake = self;
           };
         }

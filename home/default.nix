@@ -1,5 +1,6 @@
 extra:
 {
+  agenix,
   flake,
   lib,
   nixpkgs,
@@ -18,6 +19,7 @@ lib.recursiveUpdate {
   home.stateVersion = "24.11";
 
   imports = [
+    ./age.nix
     ./apps.nix
     ./backup
     ./dconf.nix
@@ -29,6 +31,7 @@ lib.recursiveUpdate {
     ./shell
     ./ssh.nix
     ./tmux
+    agenix.homeManagerModules.default
     flake.homeManagerModules.autokbisw
   ];
 
@@ -47,6 +50,7 @@ lib.recursiveUpdate {
         gnutar
 
         age
+        agenix
         curl
         fd
         htop
