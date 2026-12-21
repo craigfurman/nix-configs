@@ -54,6 +54,7 @@ lib.recursiveUpdate {
         curl
         fd
         htop
+        pwgen
         tree
         unixtools.watch
         wget
