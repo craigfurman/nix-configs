@@ -1,8 +1,8 @@
 {
   users.users.craig = {
     openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM0nQ0+2/lJ76GQ9a1InSyIZnew6a/HooBERZ/ClsjeT craig@lakitu"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJtoRYkck6xPST9qKYyQWp/k5FadDso//44jrb4yXOX4 JuiceSSH"
+      "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBA0SCr7vbGH1Ub1y3VPdt/niwb890RDUgGmp6MgyrdRVFhkHgxS1ddmW+n2ex8sg3v4E/R3NogglRnNofyDmbCnYLkqIJlIToCYhXSctGZC/WhtCmgqkbt+VfXF83FteSA== craig@lakitu"
+      "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBOF6VEipnZ1IMLeuUBxl0N+RpKBAfnM8a5jex0ZKLln7eJrDSj+FPVK2COmh7CZyU9Rz4Sh8sDOG1kI72L5NAYC7RTmvYxdbqORttg11WTp7uTiQoT31nMH7U2BZN6D28A== JuiceSSH"
     ];
   };
 
